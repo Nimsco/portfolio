@@ -1700,3 +1700,23 @@ pre {
 }
 
 
+
+/* Illustrated artwork uses SVG depth and independent motion without extra GPU contexts. */
+.illustrated-stage .illustrated-fallback { display: none; }
+.illustrated-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.illustrated-stage .graphic-fallback { opacity: 0; }
+.illustrated-art g { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .illustrated-stage:not([data-paused="true"]) .art-film { animation: film-pan 5s ease-in-out infinite alternate; }
+  .illustrated-stage:not([data-paused="true"]) .art-message { animation: message-rise 3s ease-in-out infinite alternate; }
+  .illustrated-stage:not([data-paused="true"]) .art-layer { animation: layer-rise 3.5s ease-in-out infinite alternate; }
+  .illustrated-stage:not([data-paused="true"]) .art-graph { animation: graph-pulse 4s ease-in-out infinite alternate; }
+  .illustrated-stage:not([data-paused="true"]) .art-mail { animation: mail-send 4s ease-in-out infinite alternate; }
+  .illustrated-stage:not([data-paused="true"]) .art-prism { animation: prism-fold 5s ease-in-out infinite alternate; }
+  @keyframes film-pan { to { translate: -9px 3px; } }
+  @keyframes message-rise { to { translate: 0 -10px; } }
+  @keyframes layer-rise { to { translate: 0 -9px; } }
+  @keyframes graph-pulse { to { scale: 1.07; opacity: .7; } }
+  @keyframes mail-send { to { translate: 7px -5px; } }
+  @keyframes prism-fold { to { skew: -5deg; } }
+}
