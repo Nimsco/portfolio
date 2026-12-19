@@ -1,7 +1,9 @@
+import { GraphicStage } from "@/components/ui/GraphicStage";
+
 export function SectionArtwork({ variant }: { variant: string }) {
   const rings = variant === "about-title" || variant === "profiles-title";
   const waves = variant === "skills-title" || variant === "contact-title";
-  return (
+  const fallback = (
     <svg className="section-art" viewBox="0 0 220 150" fill="none" aria-hidden="true" focusable="false">
       {rings ? Array.from({ length: 7 }, (_, index) => (
         <ellipse key={index} pathLength={1} cx="110" cy="75" rx={28 + index * 12} ry={15 + index * 7} transform={`rotate(${index * 13 - 36} 110 75)`} />
@@ -12,4 +14,5 @@ export function SectionArtwork({ variant }: { variant: string }) {
       ))}
     </svg>
   );
+  return <GraphicStage variant={variant} className="section-graphic" fallback={fallback} />;
 }

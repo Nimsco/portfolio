@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PlaybackContext } from "@/components/ui/MotionPlayback";
 
 export function ScrollStory({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
     const element = root.current;
-    if (!element) return;
+    if (!element || paused) return;
     let disposed = false;
     let cleanup: (() => void) | undefined;
     Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
@@ -76,6 +78,6 @@ export function ScrollStory({ children }: { children: ReactNode }) {
       cleanup = () => media.revert();
     }).catch(() => { /* Content remains visible if motion cannot load. */ });
     return () => { disposed = true; cleanup?.(); };
-  }, []);
-  return <div ref={root}><div className="scroll-progress" aria-hidden="true" />{children}</div>;
+  }, [paused]);
+  return <PlaybackContext.Provider value={{ paused, setPaused }}><div ref={root} data-motion={paused ? "paused" : "playing"}><div className="scroll-progress" aria-hidden="true" />{children}</div></PlaybackContext.Provider>;
 }

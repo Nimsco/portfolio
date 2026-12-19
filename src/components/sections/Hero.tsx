@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { useEffect, useState, type PointerEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
+import { usePlayback } from "@/components/ui/MotionPlayback";
 
 const SceneCanvas = dynamic(() => import("@/components/three/SceneCanvas"), {
   ssr: false,
@@ -15,7 +16,7 @@ const SceneCanvas = dynamic(() => import("@/components/three/SceneCanvas"), {
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
   const [isMobile, setIsMobile] = useState(false);
-  const [scenePaused, setScenePaused] = useState(false);
+  const { paused: scenePaused, setPaused: setScenePaused } = usePlayback();
   const reduceMotion = Boolean(prefersReducedMotion);
 
   useEffect(() => {
@@ -107,7 +108,7 @@ export function Hero() {
           <button
             className="scene-toggle"
             type="button"
-            aria-label={scenePaused ? "Resume 3D animation" : "Pause 3D animation"}
+            aria-label={scenePaused ? "Resume page animations" : "Pause page animations"}
             aria-pressed={scenePaused}
             onClick={() => setScenePaused((paused) => !paused)}
           >

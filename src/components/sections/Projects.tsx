@@ -4,6 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { projects } from "@/data/projects";
 import { DepthStudy } from "@/components/ui/DepthStudy";
+import { GraphicStage } from "@/components/ui/GraphicStage";
 
 function ProjectStudy({ variant, thumbnail, title }: { variant: "showgraphy" | "neforum"; thumbnail: string | null; title: string }) {
   if (thumbnail) {
@@ -14,8 +15,8 @@ function ProjectStudy({ variant, thumbnail, title }: { variant: "showgraphy" | "
     );
   }
 
-  return (
-    <div className={`project-study project-study-${variant}`} aria-hidden="true">
+  const fallback = (
+    <div className="project-fallback-art" aria-hidden="true">
       <div className="study-grid" />
       <div className="study-orbit study-orbit-one" />
       <div className="study-orbit study-orbit-two" />
@@ -29,6 +30,7 @@ function ProjectStudy({ variant, thumbnail, title }: { variant: "showgraphy" | "
       </div>
     </div>
   );
+  return <GraphicStage variant={variant} className={`project-study project-study-${variant}`} fallback={fallback} />;
 }
 
 export function Projects() {
