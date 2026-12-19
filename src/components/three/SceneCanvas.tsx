@@ -55,7 +55,7 @@ export default function SceneCanvas({ mobile, reducedMotion }: { mobile: boolean
 
   return (
     <div className="scene-canvas" ref={container} role="img" aria-label="A faceted metallic object inside two fine blue and violet orbital rings">
-      {supported ? <SceneBoundary><Canvas
+      {supported && inView ? <SceneBoundary><Canvas
         camera={{ position: [0, 0, 5.3], fov: 39 }}
         dpr={mobile ? 1 : [1, 1.35]}
         frameloop={inView && !reducedMotion ? "always" : "demand"}

@@ -1703,6 +1703,9 @@ pre {
 
 /* Illustrated artwork uses SVG depth and independent motion without extra GPU contexts. */
 .illustrated-stage .illustrated-fallback { display: none; }
+.stage-illustration { position: absolute; inset: 0; }
+.stage-illustration > .illustrated-stage { width: 100%; height: 100%; }
+.graphic-stage[data-ready="true"] > .stage-illustration { opacity: 0; pointer-events: none; }
 .illustrated-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
 .illustrated-stage .graphic-fallback { opacity: 0; }
 .illustrated-art g { transform-box: fill-box; transform-origin: center; }
