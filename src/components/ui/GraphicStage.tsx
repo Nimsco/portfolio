@@ -5,6 +5,7 @@ import { useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { usePlayback } from "@/components/ui/MotionPlayback";
 import { IllustratedStage } from "@/components/ui/IllustratedStage";
+import { MotionDetails } from "@/components/ui/MotionDetails";
 
 const ArtScene = dynamic(() => import("@/components/three/ArtScene"), { ssr: false });
 
@@ -55,5 +56,6 @@ export function GraphicStage({ variant, className = "", fallback }: { variant: s
   return <div ref={ref} data-3d-stage={id} className={`graphic-stage ${className}`} aria-hidden="true" data-ready={ready && active && !blocked}>
     <div className="stage-illustration"><IllustratedStage variant={variant} fallback={fallback} /></div>
     {active && !blocked ? <div className="graphic-canvas"><ArtScene variant={variant} mobile={mobile} paused={Boolean(paused || reduced)} onReady={() => setReady(true)} onFailure={() => setBlocked(true)} /></div> : null}
+    <MotionDetails variant={variant} />
   </div>;
 }

@@ -45,10 +45,17 @@ export function ScrollStory({ children }: { children: ReactNode }) {
               scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 1 },
             });
           });
-          gsap.utils.toArray<HTMLElement>(".section-heading h2, .contact-section h2").forEach((heading) => {
-            gsap.fromTo(heading, { clipPath: "inset(0 0 100% 0)", y: 28 }, {
+          gsap.utils.toArray<HTMLElement>(".section-heading h2, .contact-section h2").forEach((heading, index) => {
+            gsap.fromTo(heading, { clipPath: index % 2 ? "inset(0 100% 0 0)" : "inset(0 0 100% 0)", y: index % 2 ? 0 : 28 }, {
               clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.85, ease: "power3.out", immediateRender: false,
               scrollTrigger: { trigger: heading, start: "top 92%", once: true },
+            });
+          });
+          gsap.utils.toArray<HTMLElement>(".project-details, .certification-strip, .experience-timeline").forEach((group) => {
+            const items = group.querySelectorAll<HTMLElement>("h3, p, li, .project-availability, .timeline-entry");
+            gsap.fromTo(items, { y: 12, x: -8 }, {
+              x: 0, y: 0, duration: 0.55, stagger: 0.045, ease: "power2.out", immediateRender: false,
+              scrollTrigger: { trigger: group, start: "top 92%", once: true },
             });
           });
           gsap.utils.toArray<HTMLElement>(".about-fact, .profile-list li, .contact-links a").forEach((node) => {

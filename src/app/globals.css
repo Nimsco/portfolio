@@ -1804,3 +1804,42 @@ pre {
     to { opacity: 1; transform: translateY(0); }
   }
 }
+
+/* Small moving signals follow the contours of each artwork. */
+.motion-details {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.detail-guide { stroke: #8aaeff; stroke-width: 1; opacity: .22; }
+.detail-packet { stroke: #b6ceff; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 5 95; }
+.detail-ping { stroke: #a9c4ff; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+.detail-tick { stroke: #a9c4ff; stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="playing"] .detail-packet { animation: packet-run 3s linear infinite; }
+  [data-motion="playing"] .detail-ping { animation: ping-expand 2s ease-out infinite; }
+  [data-motion="playing"] .detail-tick { animation: tick-light 2.4s ease-in-out infinite; }
+  [data-motion="playing"] .project-row-neforum .detail-packet { animation-duration: 4.5s; animation-direction: reverse; }
+  [data-motion="playing"] .section-graphic .detail-packet { animation-duration: 5.5s; }
+  @keyframes packet-run { to { stroke-dashoffset: -100; } }
+  @keyframes ping-expand { 0% { transform: scale(.5); opacity: 1; } 80%, 100% { transform: scale(2); opacity: 0; } }
+  @keyframes tick-light { 0%, 65%, 100% { opacity: .25; } 25% { opacity: 1; } }
+  .skill-row li, .project-details h3, .contact-links a { transition: color 220ms ease, transform 300ms cubic-bezier(.22,1,.36,1); }
+  .skill-row li:hover { color: var(--accent-strong); transform: translateY(-3px); }
+  .project-row:hover .project-details h3 { transform: translateX(5px); }
+  .contact-links a:hover { transform: translateX(5px); }
+}
+
+.detail-wave, .detail-node { stroke: #a9c4ff; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+.detail-glint { fill: #c7d8ff; opacity: .08; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="playing"] .detail-wave { animation: transmit-wave 2.8s ease-out infinite; }
+  [data-motion="playing"] .detail-node { animation: node-flash 2.8s ease-in-out infinite; }
+  [data-motion="playing"] .detail-glint { animation: facet-shine 4.5s ease-in-out infinite; }
+  @keyframes transmit-wave { 0%, 25% { opacity: 0; } 45% { opacity: .9; } 85%, 100% { opacity: 0; } }
+  @keyframes node-flash { 0%, 70%, 100% { opacity: .35; transform: scale(.8); } 30% { opacity: 1; transform: scale(1.5); } }
+  @keyframes facet-shine { 0%, 60%, 100% { opacity: .05; } 75% { opacity: .35; } }
+}
