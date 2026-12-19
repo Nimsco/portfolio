@@ -1,0 +1,6 @@
+.agents/
+.playwright-mcp/
+design-system/
+*.tsbuildinfo
+*.docx
+*.pdf

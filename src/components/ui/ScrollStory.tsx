@@ -1,0 +1,81 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+
+export function ScrollStory({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = root.current;
+    if (!element) return;
+    let disposed = false;
+    let cleanup: (() => void) | undefined;
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+      if (disposed) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const media = gsap.matchMedia();
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const context = gsap.context(() => {
+          gsap.utils.toArray<HTMLElement>(".section-heading, .about-layout, .skill-row, .certification-strip, .timeline-entry, .contact-section .page-shell").forEach((node) => {
+            gsap.fromTo(node, { y: 24 }, {
+              y: 0, duration: 0.7, ease: "power2.out",
+              scrollTrigger: { trigger: node, start: "top 94%", once: true },
+            });
+          });
+          gsap.utils.toArray<HTMLElement>(".project-study, .project-thumbnail").forEach((node) => {
+            gsap.fromTo(node, { clipPath: "inset(0 0 12% 0)" }, {
+              clipPath: "inset(0 0 0% 0)", ease: "none",
+              scrollTrigger: { trigger: node, start: "top 95%", end: "top 45%", scrub: 0.6 },
+            });
+          });
+          gsap.utils.toArray<SVGSVGElement>(".section-art").forEach((art) => {
+            const section = art.closest("section");
+            if (!section) return;
+            const lines = art.querySelectorAll("path, ellipse");
+            gsap.fromTo(lines, { strokeDasharray: 1, strokeDashoffset: 1 }, {
+              strokeDashoffset: 0, duration: 1.1, stagger: 0.045, ease: "power2.inOut",
+              scrollTrigger: { trigger: section, start: "top 85%", once: true },
+            });
+            gsap.to(art, {
+              rotation: 16, scale: 1.12, transformOrigin: "center", ease: "none",
+              scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 1 },
+            });
+          });
+          gsap.utils.toArray<HTMLElement>(".section-heading h2, .contact-section h2").forEach((heading) => {
+            gsap.fromTo(heading, { clipPath: "inset(0 0 100% 0)", y: 28 }, {
+              clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.85, ease: "power3.out", immediateRender: false,
+              scrollTrigger: { trigger: heading, start: "top 92%", once: true },
+            });
+          });
+          gsap.utils.toArray<HTMLElement>(".about-fact, .profile-list li, .contact-links a").forEach((node) => {
+            gsap.fromTo(node, { x: 26, opacity: 0.45 }, {
+              x: 0, opacity: 1, duration: 0.7, ease: "power2.out", immediateRender: false,
+              scrollTrigger: { trigger: node, start: "top 94%", once: true },
+            });
+          });
+          gsap.utils.toArray<HTMLElement>(".study-cube").forEach((cube) => {
+            gsap.to(cube, { rotationZ: 12, ease: "none", scrollTrigger: {
+              trigger: cube, start: "top bottom", end: "bottom top", scrub: 0.8,
+            } });
+          });
+        }, element);
+        return () => context.revert();
+      });
+      media.add("(min-width: 1000px) and (prefers-reduced-motion: no-preference)", () => {
+        const context = gsap.context(() => {
+          gsap.to(".scroll-progress", { scaleY: 1, transformOrigin: "top", ease: "none", scrollTrigger: { trigger: element, start: "top top", end: "bottom bottom", scrub: 0.3 } });
+          const first = element.querySelector<HTMLElement>(".project-row-showgraphy");
+          const next = element.querySelector<HTMLElement>(".project-row-neforum");
+          if (!first || !next) return;
+          gsap.to(first, {
+            scale: 0.97, transformOrigin: "center top", ease: "none",
+            scrollTrigger: { trigger: next, start: "top 85%", end: "top 35%", scrub: 0.7 },
+          });
+        }, element);
+        return () => context.revert();
+      });
+      cleanup = () => media.revert();
+    }).catch(() => { /* Content remains visible if motion cannot load. */ });
+    return () => { disposed = true; cleanup?.(); };
+  }, []);
+  return <div ref={root}><div className="scroll-progress" aria-hidden="true" />{children}</div>;
+}
