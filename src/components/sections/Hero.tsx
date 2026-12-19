@@ -40,7 +40,7 @@ export function Hero() {
         <div className="hero-copy">
           <motion.p
             className="hero-availability"
-            initial={{ opacity: 0, y: 8 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
           >
@@ -50,7 +50,7 @@ export function Hero() {
           <h1 id="hero-title">
             <motion.span
               className="hero-title-line"
-              initial={{ opacity: 0, y: 24 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.58, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
@@ -58,7 +58,7 @@ export function Hero() {
             </motion.span>
             <motion.span
               className="hero-title-line hero-title-accent"
-              initial={{ opacity: 0, y: 24 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.58, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             >
@@ -67,7 +67,7 @@ export function Hero() {
           </h1>
           <motion.p
             className="hero-intro"
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.28 }}
           >
@@ -75,7 +75,7 @@ export function Hero() {
           </motion.p>
           <motion.div
             className="hero-actions"
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.38 }}
           >
@@ -121,3 +121,4 @@ export function Hero() {
     </section>
   );
 }
+

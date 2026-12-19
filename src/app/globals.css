@@ -1723,3 +1723,84 @@ pre {
   @keyframes mail-send { to { translate: 7px -5px; } }
   @keyframes prism-fold { to { skew: -5deg; } }
 }
+
+/* Animated linework remains visible with or without a GPU. */
+.section-traces {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(90px, 12vw, 180px);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, black 40%, black);
+}
+.section-traces svg { width: 100%; height: 100%; overflow: visible; }
+.trace-line { stroke: #628cf3; stroke-width: 1; opacity: .24; vector-effect: non-scaling-stroke; }
+.trace-runner { stroke: #9bb9ff; stroke-width: 2; stroke-dasharray: 9 91; vector-effect: non-scaling-stroke; opacity: .85; }
+[data-motion="playing"] .trace-runner { animation: trace-travel 7s linear infinite; }
+.traces-skills .trace-runner { animation-duration: 4s !important; }
+.traces-experience .trace-runner { animation-duration: 10s !important; }
+.traces-contact .trace-runner { animation-duration: 5s !important; }
+@keyframes trace-travel { to { stroke-dashoffset: -100; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="playing"] .art-grid { animation: grid-breathe 6s ease-in-out infinite alternate; }
+  [data-motion="playing"] .hero-art::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 44%, rgba(116,156,255,.11) 50%, transparent 56%);
+    animation: light-sweep 7s ease-in-out infinite;
+    z-index: 0;
+  }
+  [data-motion="playing"] .skill-row::after, [data-motion="playing"] .timeline-entry::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    width: 12%;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: row-signal 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  [data-motion="playing"] .skill-row:nth-child(2n)::after { animation-delay: -3s; }
+  [data-motion="playing"] .project-study::after, [data-motion="playing"] .skill-graphic::after {
+    animation: light-sweep 8s ease-in-out infinite;
+  }
+  @keyframes grid-breathe { to { opacity: .5; scale: 1.08; } }
+  @keyframes light-sweep { 0%, 15% { translate: -65% 0; } 70%, 100% { translate: 65% 0; } }
+  @keyframes row-signal { 0%, 12% { translate: 0 0; opacity: 0; } 25% { opacity: 1; } 75% { opacity: 1; } 90%, 100% { translate: 700% 0; opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-runner { animation: none !important; }
+}
+
+.scene-static-fallback svg { width: 92%; height: 92%; overflow: visible; }
+.scene-static-fallback .fallback-core, .scene-static-fallback .fallback-orbits,
+.scene-static-fallback .fallback-shards { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="playing"] .fallback-core { animation: facet-float 5s ease-in-out infinite alternate; }
+  [data-motion="playing"] .fallback-orbits { animation: orbit-sway 11s ease-in-out infinite alternate; }
+  [data-motion="playing"] .fallback-shards { animation: shard-drift 4s ease-in-out infinite alternate; }
+  [data-motion="playing"] .project-study::after, [data-motion="playing"] .skill-graphic::after {
+    animation: panel-scan 8s ease-in-out infinite;
+  }
+  @keyframes facet-float { from { transform: translateY(3px) skew(-2deg); } to { transform: translateY(-7px) skew(2deg); } }
+  @keyframes orbit-sway { from { transform: rotate(-7deg) scale(.97); } to { transform: rotate(9deg) scale(1.03); } }
+  @keyframes shard-drift { to { transform: translate(5px,-12px); opacity: .65; } }
+  @keyframes panel-scan { 0%, 15% { transform: translateX(-110%); } 70%, 100% { transform: translateX(110%); } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-availability, .hero-title-line, .hero-intro, .hero-actions {
+    animation: hero-enter 700ms cubic-bezier(.22,1,.36,1) both;
+  }
+  .hero-title-line { animation-delay: 80ms; }
+  .hero-title-accent { animation-delay: 160ms; }
+  .hero-intro { animation-delay: 230ms; }
+  .hero-actions { animation-delay: 300ms; }
+  @keyframes hero-enter {
+    from { opacity: .65; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

@@ -14,6 +14,23 @@ function CubeField() {
   </>;
 }
 
+function MotionTraces({ kind }: { kind: FieldKind }) {
+  const paths = {
+    about: "M-30 220 C180 220 120 40 350 70 S580 260 1030 95",
+    skills: "M-30 200 L130 200 230 75 340 205 470 50 590 170 740 65 850 155 1030 95",
+    work: "M-30 230 L190 160 410 195 630 100 820 145 1030 60",
+    experience: "M-30 245 H180 V205 H340 V165 H500 V125 H660 V85 H820 V45 H1030",
+    profiles: "M-30 180 L180 110 350 180 530 65 720 145 890 70 1030 105",
+    contact: "M-30 210 C190 210 230 55 440 90 S700 230 1030 55",
+  };
+  return <div className={`section-traces traces-${kind}`} aria-hidden="true">
+    <svg viewBox="0 0 1000 300" preserveAspectRatio="none" fill="none">
+      {[0,1,2,3].map(i => <path key={i} d={paths[kind]} transform={`translate(0 ${i * 14})`} className="trace-line" />)}
+      <path d={paths[kind]} className="trace-runner" pathLength="100" />
+    </svg>
+  </div>;
+}
+
 function FieldGeometry({ kind }: { kind: FieldKind }) {
   if (kind === "about") return <CubeField />;
   if (kind === "skills") return <>
@@ -44,9 +61,9 @@ export function SectionField({ kind }: { kind: FieldKind }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [24, -24]);
   const rotate = useTransform(scrollYProgress, [0, 1], [-7, 7]);
-  return <div ref={ref} className={`section-field section-field-${kind}`} aria-hidden="true">
+  return <><MotionTraces kind={kind} /><div ref={ref} className={`section-field section-field-${kind}`} aria-hidden="true">
     <motion.svg viewBox="0 0 300 210" fill="none" style={reduced || paused ? undefined : { y, rotate }}>
       <g className="field-lines"><FieldGeometry kind={kind} /></g>
     </motion.svg>
-  </div>;
+  </div></>;
 }
