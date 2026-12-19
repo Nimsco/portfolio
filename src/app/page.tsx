@@ -14,8 +14,8 @@ export default function Home() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <main id="main-content" tabIndex={-1}>
-        <ScrollStory>
+      <ScrollStory>
+        <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
         <Skills />
@@ -23,9 +23,9 @@ export default function Home() {
         <Experience />
         <Profiles />
         <Contact />
-        </ScrollStory>
-      </main>
-      <Footer />
+        </main>
+        <Footer />
+      </ScrollStory>
     </>
   );
 }

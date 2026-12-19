@@ -40,7 +40,9 @@ export function Navbar() {
           aria-hidden="true"
         />
       ) : null}
-      <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
+      <motion.span className="rail-icon" whileHover={prefersReducedMotion ? undefined : { y: -3, rotate: -8 }} transition={{ type: "spring", stiffness: 350, damping: 20 }}>
+        <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
+      </motion.span>
       <span className="rail-tooltip" aria-hidden="true">{label}</span>
       <span className="sr-only">{label}</span>
     </a>

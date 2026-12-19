@@ -1,11 +1,13 @@
 import { GraduationCap, MoveUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionField } from "@/components/ui/SectionField";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { education, experience } from "@/data/experience";
 
 export function Experience() {
   return (
     <section className="content-section experience-section" id="experience" aria-labelledby="experience-title">
+      <SectionField kind="experience" />
       <div className="page-shell">
         <Reveal>
           <SectionHeading

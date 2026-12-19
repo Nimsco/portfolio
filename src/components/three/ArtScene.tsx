@@ -47,7 +47,7 @@ function SectionForm({ variant }: { variant: string }) {
   return null;
 }
 
-function Sculpture({ variant, paused }: { variant: string; paused: boolean }) {
+function Sculpture({ variant, paused, mobile }: { variant: string; paused: boolean; mobile: boolean }) {
   const body = useRef<Group>(null);
   const rings = useRef<Group>(null);
   const satellites = useRef<Group>(null);
@@ -56,8 +56,8 @@ function Sculpture({ variant, paused }: { variant: string; paused: boolean }) {
   useFrame((state, delta) => {
     if (paused || !body.current) return;
     body.current.rotation.y += delta * 0.22;
-    body.current.rotation.x += (state.pointer.y * 0.3 + 0.22 - body.current.rotation.x) * 0.05;
-    body.current.rotation.z += (-state.pointer.x * 0.2 - body.current.rotation.z) * 0.05;
+    body.current.rotation.x += ((mobile ? 0 : state.pointer.y * 0.3) + 0.22 - body.current.rotation.x) * 0.05;
+    body.current.rotation.z += ((mobile ? 0 : -state.pointer.x * 0.2) - body.current.rotation.z) * 0.05;
     body.current.position.y = Math.sin(state.clock.elapsedTime * 1.3) * 0.07;
     if (rings.current) rings.current.rotation.z += delta * 0.15;
     if (satellites.current) satellites.current.rotation.y += delta * 0.5;
@@ -81,7 +81,7 @@ function Sculpture({ variant, paused }: { variant: string; paused: boolean }) {
         </>}
       </group>
       <group ref={rings}>
-        {[0, 1, 2].map((index) => (
+        {(mobile ? [0, 1] : [0, 1, 2]).map((index) => (
           <mesh key={index} rotation={[0.35 + index * 0.55, index * 0.35, index * 0.65]}>
             <torusGeometry args={[1.12 + index * 0.16, index === 0 ? 0.018 : 0.009, 6, 80]} />
             <meshBasicMaterial color={index === 1 ? "#a582ff" : "#89aaff"} transparent opacity={0.75 - index * 0.12} />
@@ -89,7 +89,7 @@ function Sculpture({ variant, paused }: { variant: string; paused: boolean }) {
         ))}
       </group>
       <group ref={satellites}>
-        {[0, 2.1, 4.2].map((angle, index) => (
+        {(mobile ? [0, 2.1] : [0, 2.1, 4.2]).map((angle, index) => (
           <mesh key={angle} position={[Math.cos(angle) * 1.3, Math.sin(angle) * 0.65, Math.sin(angle) * 0.9]}>
             <octahedronGeometry args={[0.105]} />
             <meshStandardMaterial color={index === 1 ? "#a582ff" : "#b9d0ff"} emissive="#4166cb" emissiveIntensity={1.2} />
@@ -100,11 +100,11 @@ function Sculpture({ variant, paused }: { variant: string; paused: boolean }) {
   );
 }
 
-export default function ArtScene({ variant, paused, onReady }: { variant: string; paused: boolean; onReady: () => void }) {
+export default function ArtScene({ variant, paused, mobile, onReady }: { variant: string; paused: boolean; mobile: boolean; onReady: () => void }) {
   return (
-    <Canvas camera={{ position: [0, 0, 4.9], fov: 40 }} dpr={[1, 1.25]} frameloop={paused ? "demand" : "always"}
+    <Canvas camera={{ position: [0, 0, variant.endsWith("-title") ? 4.15 : 4.9], fov: 40 }} dpr={mobile ? 1 : [1, 1.25]} frameloop={paused ? "demand" : "always"}
       gl={{ alpha: true, antialias: true, powerPreference: "low-power" }} fallback={null} onCreated={onReady}>
-      <Sculpture variant={variant} paused={paused} />
+      <Sculpture variant={variant} paused={paused} mobile={mobile} />
     </Canvas>
   );
 }

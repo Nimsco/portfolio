@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionField } from "@/components/ui/SectionField";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { projects } from "@/data/projects";
 import { DepthStudy } from "@/components/ui/DepthStudy";
@@ -36,6 +37,7 @@ function ProjectStudy({ variant, thumbnail, title }: { variant: "showgraphy" | "
 export function Projects() {
   return (
     <section className="content-section projects-section" id="work" aria-labelledby="work-title">
+      <SectionField kind="work" />
       <div className="page-shell">
         <Reveal>
           <SectionHeading

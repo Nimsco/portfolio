@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PlaybackContext } from "@/components/ui/MotionPlayback";
+import { motion, useReducedMotion, useScroll } from "motion/react";
 
 export function ScrollStory({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll();
   useEffect(() => {
     const element = root.current;
     if (!element || paused) return;
@@ -64,7 +67,6 @@ export function ScrollStory({ children }: { children: ReactNode }) {
       });
       media.add("(min-width: 1000px) and (prefers-reduced-motion: no-preference)", () => {
         const context = gsap.context(() => {
-          gsap.to(".scroll-progress", { scaleY: 1, transformOrigin: "top", ease: "none", scrollTrigger: { trigger: element, start: "top top", end: "bottom bottom", scrub: 0.3 } });
           const first = element.querySelector<HTMLElement>(".project-row-showgraphy");
           const next = element.querySelector<HTMLElement>(".project-row-neforum");
           if (!first || !next) return;
@@ -79,5 +81,9 @@ export function ScrollStory({ children }: { children: ReactNode }) {
     }).catch(() => { /* Content remains visible if motion cannot load. */ });
     return () => { disposed = true; cleanup?.(); };
   }, [paused]);
-  return <PlaybackContext.Provider value={{ paused, setPaused }}><div ref={root} data-motion={paused ? "paused" : "playing"}><div className="scroll-progress" aria-hidden="true" />{children}</div></PlaybackContext.Provider>;
+  return <PlaybackContext.Provider value={{ paused, setPaused }}><div ref={root} data-motion={paused ? "paused" : "playing"}>
+    <motion.div className="scroll-progress" aria-hidden="true" style={{ scaleY: paused || reduced ? 0 : scrollYProgress }} />
+    <motion.div className="scroll-progress scroll-progress-mobile" aria-hidden="true" style={{ scaleX: paused || reduced ? 0 : scrollYProgress }} />
+    {children}
+  </div></PlaybackContext.Provider>;
 }

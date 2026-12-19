@@ -50,8 +50,8 @@ The user specifically asked for subtle gradients. Keep them inside the hero artw
 ## Motion and interaction
 
 - Motion for React is the primary DOM animation system. Use short opacity/position entrance reveals, one sliding active-nav marker, and restrained hover/focus transitions.
-- Hero text reveals by line with no typewriter delay. The scene's gentle rotation and float are the only continuous motion; pause it offscreen and on reduced-motion preferences.
-- Provide a visible pause control for the ambient 3D motion.
+- Hero text reveals by line with no typewriter delay. Gentle rotation, floating fragments and orbital elements animate the artwork. Pause 3D scenes offscreen and on reduced-motion preferences.
+- Provide a visible pause control for ambient page animation. Section drawings drift slowly and respond to scroll progress. Keep them decorative and behind the content.
 - Pointer light on the artwork is decorative. Keep it inside the scene boundary and make the underlying object legible without pointer input.
 - On mobile, lower 3D pixel ratio, remove extra particles/rings, and disable pointer tracking.
 - Honor `prefers-reduced-motion` globally; render final states immediately. No scroll-jacking, motion-dependent content, parallax on small screens, or `transition: all`.
@@ -72,6 +72,6 @@ The user specifically asked for subtle gradients. Keep them inside the hero artw
 
 ## Motion and completion
 
-The hero combines a faceted core, wireframe, metallic ring, orbital satellites and particles. The skills illustration has a separate pause control. Project artwork uses CSS 3D faces and pointer tilt. Desktop project panels use sticky positioning and a ScrollTrigger scale transition. ScrollTrigger also coordinates section entrances and artwork reveals. Reduced motion disables these effects and mobile retains natural scrolling.
+The hero combines a faceted core, wireframe, metallic ring, orbital satellites, fragments and particles. Section and project artwork uses lazy-loaded 3D scenes with static fallbacks. Distinct line drawings respond to scroll in each section. The hero and skills pause controls share playback state. Desktop project panels use sticky positioning and a ScrollTrigger scale transition. ScrollTrigger also coordinates section entrances and artwork reveals. Reduced motion disables these effects and mobile retains natural scrolling.
 
 Profiles and contact are included. Profile URLs and project details remain editable placeholders until supplied. The four AWS Academy courses and Cloud Quest appear under training. Spline is configured for future editable scenes, subject to account sign-in.

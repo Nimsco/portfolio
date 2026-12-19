@@ -1,10 +1,12 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { profile } from "@/data/profile";
 import { SectionArtwork } from "@/components/ui/SectionArtwork";
+import { SectionField } from "@/components/ui/SectionField";
 
 export function Contact() {
   return (
     <section className="content-section contact-section" id="contact" aria-labelledby="contact-title">
+      <SectionField kind="contact" />
       <div className="page-shell">
         <SectionArtwork variant="contact-title" />
         <p className="section-label">Contact</p>

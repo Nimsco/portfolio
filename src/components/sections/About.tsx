@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionField } from "@/components/ui/SectionField";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { education } from "@/data/experience";
 import { profile } from "@/data/profile";
@@ -6,6 +7,7 @@ import { profile } from "@/data/profile";
 export function About() {
   return (
     <section className="content-section about-section" id="about" aria-labelledby="about-title">
+      <SectionField kind="about" />
       <div className="page-shell">
         <Reveal>
           <SectionHeading

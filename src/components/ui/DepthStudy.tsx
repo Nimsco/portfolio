@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef, type ReactNode, type PointerEvent } from "react";
+import { usePlayback } from "@/components/ui/MotionPlayback";
 
 export function DepthStudy({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const { paused } = usePlayback();
   function tilt(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const box = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width - 0.5;
     const y = (event.clientY - box.top) / box.height - 0.5;

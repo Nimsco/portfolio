@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionField } from "@/components/ui/SectionField";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { certifications, skillGroups } from "@/data/skills";
 import { SkillOrbit } from "@/components/ui/SkillOrbit";
@@ -6,6 +7,7 @@ import { SkillOrbit } from "@/components/ui/SkillOrbit";
 export function Skills() {
   return (
     <section className="content-section skills-section" id="skills" aria-labelledby="skills-title">
+      <SectionField kind="skills" />
       <div className="page-shell">
         <Reveal>
           <SectionHeading

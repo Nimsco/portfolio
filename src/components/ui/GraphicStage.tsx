@@ -11,8 +11,16 @@ export function GraphicStage({ variant, className = "", fallback }: { variant: s
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [ready, setReady] = useState(false);
+  const [mobile, setMobile] = useState(false);
   const reduced = useReducedMotion();
   const { paused } = usePlayback();
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 760px), (pointer: coarse)");
+    const update = () => setMobile(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   useEffect(() => {
     if (!ref.current || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(([entry]) => {
@@ -25,7 +33,7 @@ export function GraphicStage({ variant, className = "", fallback }: { variant: s
   return (
     <div ref={ref} className={`graphic-stage ${className}`} aria-hidden="true" data-ready={ready && visible}>
       <div className="graphic-fallback">{fallback}</div>
-      {visible ? <div className="graphic-canvas"><ArtScene variant={variant} paused={Boolean(paused || reduced)} onReady={() => setReady(true)} /></div> : null}
+      {visible ? <div className="graphic-canvas"><ArtScene variant={variant} mobile={mobile} paused={Boolean(paused || reduced)} onReady={() => setReady(true)} /></div> : null}
     </div>
   );
 }

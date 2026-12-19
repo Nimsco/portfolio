@@ -9,6 +9,7 @@ export function FloatingObject({ mobile, reducedMotion }: { mobile: boolean; red
   const assembly = useRef<Group>(null);
   const orbit = useRef<Group>(null);
   const satellites = useRef<Group>(null);
+  const fragments = useRef<Group>(null);
 
   useFrame((state, delta) => {
     if (reducedMotion || !assembly.current) return;
@@ -18,6 +19,10 @@ export function FloatingObject({ mobile, reducedMotion }: { mobile: boolean; red
     assembly.current.rotation.z += (-pointer.x * 0.16 - assembly.current.rotation.z) * 0.045;
     if (orbit.current) orbit.current.rotation.z += delta * 0.12;
     if (satellites.current) satellites.current.rotation.y += delta * 0.28;
+    if (fragments.current) {
+      fragments.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.45) * 0.09;
+      fragments.current.position.y = Math.sin(state.clock.elapsedTime * 0.7) * 0.08;
+    }
   });
 
   return (
@@ -54,6 +59,18 @@ export function FloatingObject({ mobile, reducedMotion }: { mobile: boolean; red
           </group>
         </Float>
       </group>
+      {!mobile ? <group ref={fragments}>
+        {([
+          { position: [-1.65, 0.85, -0.5], rotation: [0.3, 0.5, 0.6], size: 0.23 },
+          { position: [1.72, -0.8, -0.35], rotation: [0.6, -0.3, 0.2], size: 0.19 },
+          { position: [0.85, 1.55, -0.8], rotation: [0.1, 0.4, -0.5], size: 0.14 },
+        ] as const).map(({ position, rotation, size }) => <group key={position[0]} position={[...position]} rotation={[...rotation]}>
+          <mesh scale={[0.7, 1.5, 0.7]}>
+            <octahedronGeometry args={[size]} />
+            <meshPhysicalMaterial color="#a6bbff" metalness={0.75} roughness={0.16} clearcoat={1} />
+          </mesh>
+        </group>)}
+      </group> : null}
       {!mobile && !reducedMotion ? <Sparkles count={55} scale={5.3} size={1.8} speed={0.22} color="#c6d5ff" opacity={0.65} /> : null}
     </>
   );
