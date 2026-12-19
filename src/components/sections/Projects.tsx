@@ -56,6 +56,10 @@ export function Projects() {
                   <span className="project-label">Featured project</span>
                   <h3>{project.title}</h3>
                   {project.description ? <p>{project.description}</p> : null}
+                  <details className="project-disclosure">
+                    <summary>Explore features</summary>
+                    <ul>{project.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
+                  </details>
                   <div className="project-availability">
                     {project.technologies.length > 0 ? (
                       <ul>{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>

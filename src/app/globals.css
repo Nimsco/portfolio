@@ -1843,3 +1843,41 @@ pre {
   @keyframes node-flash { 0%, 70%, 100% { opacity: .35; transform: scale(.8); } 30% { opacity: 1; transform: scale(1.5); } }
   @keyframes facet-shine { 0%, 60%, 100% { opacity: .05; } 75% { opacity: .35; } }
 }
+
+/* Portfolio exploration controls */
+.explorer-controls { margin-top: 48px; display: grid; gap: 16px; }
+.skill-search {
+  display: flex; align-items: center; gap: 10px; max-width: 380px;
+  min-height: 44px; padding: 0 12px; border: 1px solid var(--border); color: var(--muted);
+}
+.skill-search:focus-within { border-color: var(--accent); }
+.skill-search input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--foreground); font: inherit; outline: none; }
+.skill-search button { display: grid; place-items: center; min-width: 36px; min-height: 40px; }
+.skill-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-filters button, .copy-email button, .project-disclosure summary {
+  min-height: 44px; padding: 0 13px; border: 1px solid var(--border); color: var(--muted);
+  font: 12px var(--font-display), monospace; cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+.skill-filters button[aria-pressed="true"] { color: var(--accent-strong); border-color: var(--accent); background: rgba(103,148,255,.09); }
+.skill-filters button:hover, .copy-email button:hover, .project-disclosure summary:hover { color: var(--foreground); border-color: var(--accent); }
+.skill-explorer .skill-list { margin-top: 20px; }
+.empty-skills { padding: 22px 0; color: var(--muted); }
+.project-disclosure { margin-top: 18px; }
+.project-disclosure summary { display: inline-flex; align-items: center; gap: 10px; list-style: none; }
+.project-disclosure summary::after { content: "+"; color: var(--accent-strong); font-size: 17px; }
+.project-disclosure[open] summary::after { content: "−"; }
+.project-disclosure ul { color: var(--muted); padding-left: 20px; font-size: 14px; line-height: 1.8; }
+.copy-email { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+.copy-email button { display: inline-flex; align-items: center; gap: 8px; }
+.copy-email [role="status"] { color: var(--muted); font-size: 13px; }
+
+.scene-controls {
+  position: absolute; z-index: 5; top: 12px; right: 12px;
+  display: flex; gap: 4px;
+}
+.scene-controls button {
+  width: 44px; height: 44px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--accent-strong); font-size: 22px; cursor: pointer;
+}
+.scene-controls button:hover { border-color: var(--accent); color: var(--foreground); }

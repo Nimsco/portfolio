@@ -1,18 +1,25 @@
 "use client";
 
 import { Float, Sparkles } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
-import { useRef } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useRef } from "react";
 import type { Group } from "three";
 
-export function FloatingObject({ mobile, reducedMotion }: { mobile: boolean; reducedMotion: boolean }) {
+export function FloatingObject({ mobile, reducedMotion, turn }: { mobile: boolean; reducedMotion: boolean; turn: number }) {
   const assembly = useRef<Group>(null);
   const orbit = useRef<Group>(null);
   const satellites = useRef<Group>(null);
   const fragments = useRef<Group>(null);
+  const appliedTurn = useRef(0);
+  const invalidate = useThree(state => state.invalidate);
+  useEffect(() => { invalidate(); }, [turn, invalidate]);
 
   useFrame((state, delta) => {
-    if (reducedMotion || !assembly.current) return;
+    if (!assembly.current) return;
+    const nextTurn = reducedMotion ? turn : appliedTurn.current + (turn - appliedTurn.current) * 0.12;
+    assembly.current.rotation.y += nextTurn - appliedTurn.current;
+    appliedTurn.current = nextTurn;
+    if (reducedMotion) return;
     const pointer = mobile ? { x: 0, y: 0 } : state.pointer;
     assembly.current.rotation.y += delta * 0.13;
     assembly.current.rotation.x += (pointer.y * 0.22 - assembly.current.rotation.x) * 0.045;

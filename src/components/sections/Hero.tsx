@@ -16,6 +16,7 @@ const SceneCanvas = dynamic(() => import("@/components/three/SceneCanvas"), {
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
   const [isMobile, setIsMobile] = useState(false);
+  const [turn, setTurn] = useState(0);
   const { paused: scenePaused, setPaused: setScenePaused } = usePlayback();
   const reduceMotion = Boolean(prefersReducedMotion);
 
@@ -104,7 +105,11 @@ export function Hero() {
           <div className="art-ring art-ring-one" aria-hidden="true" />
           <div className="art-ring art-ring-two" aria-hidden="true" />
           <div className="art-spotlight" aria-hidden="true" />
-          <SceneCanvas mobile={isMobile} reducedMotion={reduceMotion || scenePaused} />
+          <SceneCanvas mobile={isMobile} reducedMotion={reduceMotion || scenePaused} turn={turn} />
+          <div className="scene-controls" aria-label="Rotate artwork">
+            <button type="button" aria-label="Rotate artwork left" onClick={() => setTurn(value => value - Math.PI / 4)}>↶</button>
+            <button type="button" aria-label="Rotate artwork right" onClick={() => setTurn(value => value + Math.PI / 4)}>↷</button>
+          </div>
           <button
             className="scene-toggle"
             type="button"

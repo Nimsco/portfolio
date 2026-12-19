@@ -4,7 +4,7 @@ import { Canvas } from "@react-three/fiber";
 import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { HeroScene } from "@/components/three/HeroScene";
 
-function StaticFallback() {
+function StaticFallback({ turn = 0 }: { turn?: number }) {
   return <div className="scene-static-fallback" aria-hidden="true">
     <svg viewBox="0 0 400 400" fill="none">
       <defs>
@@ -16,7 +16,7 @@ function StaticFallback() {
         <ellipse cx="200" cy="200" rx="160" ry="65" transform="rotate(-27 200 200)" />
         <ellipse cx="200" cy="200" rx="142" ry="76" transform="rotate(48 200 200)" stroke="#a582ff" />
       </g>
-      <g className="fallback-core" stroke="#abc4ff" strokeWidth="1">
+      <g className="fallback-core" style={{ rotate: `${turn * 180 / Math.PI}deg` }} stroke="#abc4ff" strokeWidth="1">
         <path d="M200 72 302 139 280 261 200 325 101 252 91 143Z" fill="url(#hero-facet)" />
         <path d="m200 72 29 100 73-33-22 122-51-89-29 153-99-73 128-80-138-29 109-71Z" fill="#3156a5" />
         <path d="m91 143 110 58 101-62 M201 201l-1 124 M229 172l51 89" fill="none" />
@@ -34,7 +34,7 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
   render() { return this.state.failed ? <StaticFallback /> : this.props.children; }
 }
 
-export default function SceneCanvas({ mobile, reducedMotion }: { mobile: boolean; reducedMotion: boolean }) {
+export default function SceneCanvas({ mobile, reducedMotion, turn }: { mobile: boolean; reducedMotion: boolean; turn: number }) {
   const container = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
   const [supported, setSupported] = useState(false);
@@ -83,9 +83,9 @@ export default function SceneCanvas({ mobile, reducedMotion }: { mobile: boolean
         fallback={<StaticFallback />}
       >
         <Suspense fallback={null}>
-          <HeroScene mobile={mobile} reducedMotion={reducedMotion} />
+          <HeroScene mobile={mobile} reducedMotion={reducedMotion} turn={turn} />
         </Suspense>
-      </Canvas></SceneBoundary> : <StaticFallback />}
+      </Canvas></SceneBoundary> : <StaticFallback turn={turn} />}
     </div>
   );
 }

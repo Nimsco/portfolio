@@ -1,7 +1,8 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionField } from "@/components/ui/SectionField";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { certifications, skillGroups } from "@/data/skills";
+import { certifications } from "@/data/skills";
+import { SkillExplorer } from "@/components/ui/SkillExplorer";
 import { SkillOrbit } from "@/components/ui/SkillOrbit";
 
 export function Skills() {
@@ -18,18 +19,7 @@ export function Skills() {
           />
         </Reveal>
         <SkillOrbit />
-        <div className="skill-list" role="list">
-          {skillGroups.map((group) => (
-            <Reveal key={group.title}>
-              <div className="skill-row" role="listitem">
-                <h3>{group.title}</h3>
-                <ul>
-                  {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <SkillExplorer />
         <Reveal className="certification-strip">
           <div className="certification-heading">
             <span className="fact-label">Training</span>

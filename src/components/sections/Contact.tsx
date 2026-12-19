@@ -2,6 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { profile } from "@/data/profile";
 import { SectionArtwork } from "@/components/ui/SectionArtwork";
 import { SectionField } from "@/components/ui/SectionField";
+import { CopyEmail } from "@/components/ui/CopyEmail";
 
 export function Contact() {
   return (
@@ -17,6 +18,7 @@ export function Contact() {
         <a href={`tel:${profile.phone.replaceAll(" ", "")}`}><Phone size={16} aria-hidden="true" />{profile.phone}</a>
         <p><MapPin size={16} aria-hidden="true" />{profile.location}</p>
         </div>
+        <CopyEmail email={profile.email} />
       </div>
     </section>
   );
